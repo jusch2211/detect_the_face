@@ -10,9 +10,14 @@ model = YOLO("face_yolov8n.pt") # Spezielles Modell: Erkennt nur Gesichter
 # Eingabeordner
 input_folder = "testpics"
 
+# Webcam-Frame aufnehmen
+cap = cv2.VideoCapture(0)
+
 # Alle Bilder im Ordner durchgehen
 for file in glob.glob(os.path.join(input_folder, "*.*")):
-    img = cv2.imread(file)
+    #img = cv2.imread(file)
+    ret, img = cap.read()
+    cap.release()
 
     # YOLO-Inferenz
     results = model.predict(img, conf=0.5)
