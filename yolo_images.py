@@ -15,9 +15,9 @@ cap = cv2.VideoCapture(0)
 
 # Alle Bilder im Ordner durchgehen
 for file in glob.glob(os.path.join(input_folder, "*.*")):
-    #img = cv2.imread(file)
-    ret, img = cap.read()
-    cap.release()
+    img = cv2.imread(file)
+    #ret, img = cap.read()
+    #cap.release()
 
     # YOLO-Inferenz
     results = model.predict(img, conf=0.5)
